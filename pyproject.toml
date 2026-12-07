@@ -7,7 +7,7 @@ name = "coinlore-crypto-api"
 dynamic = ["version"]
 description = "Free cryptocurrency API for Python. Live crypto prices, historical OHLCV, market data, technical analysis, forecasts and exchange data. No API key required."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "CoinLore", email = "contact@coinlore.com" }]
@@ -24,7 +24,6 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",

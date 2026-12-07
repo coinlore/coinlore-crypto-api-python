@@ -21,7 +21,7 @@ The official Python SDK for the free [CoinLore Cryptocurrency API](https://www.c
 - **Price predictions**: short-term and long-term model-based forecasts.
 - **Exchange data**: trading pairs, volumes, liquidity ratings and market information.
 - **Crypto market analytics**: market dominance, the Fear & Greed Index, sectors, performance comparisons and cryptocurrency screening.
-- **Zero required dependencies**: Python 3.9+ with the standard library.
+- **Zero required dependencies**: Python 3.10+ with the standard library.
 - **Decimal precision**: keep the exact values the API reports with Python's `Decimal`.
 - **Reliable requests**: automatic retries, structured exceptions and pagination iterators.
 
