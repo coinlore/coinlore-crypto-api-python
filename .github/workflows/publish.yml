@@ -1,0 +1,48 @@
+name: Publish to PyPI
+
+# Runs when a GitHub release is published. The release tag must match the
+# version in src/coinlore_crypto_api/_version.py, for example v1.0.0.
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+
+    permissions:
+      contents: read
+      id-token: write  # PyPI trusted publishing: no API token or secret needed
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install build tools
+        run: pip install build twine
+
+      - name: Check the release tag matches the package version
+        run: |
+          version=$(python -c "import re; print(re.search(r'\"(.+)\"', open('src/coinlore_crypto_api/_version.py').read())[1])")
+          if [ "${GITHUB_REF_NAME#v}" != "$version" ]; then
+            echo "Release tag $GITHUB_REF_NAME does not match package version $version"
+            exit 1
+          fi
+
+      - name: Run tests
+        run: |
+          pip install .
+          python -m unittest discover -s tests
+
+      - name: Build package
+        run: python -m build
+
+      - name: Check package
+        run: twine check dist/*
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
