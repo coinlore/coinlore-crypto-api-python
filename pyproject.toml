@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coinlore-crypto-api"
+dynamic = ["version"]
+description = "Free cryptocurrency API for Python. Live crypto prices, historical OHLCV, market data, technical analysis, forecasts and exchange data. No API key required."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "CoinLore", email = "contact@coinlore.com" }]
+keywords = [
+    "crypto", "cryptocurrency", "crypto-api", "cryptocurrency-api", "bitcoin", "ethereum",
+    "crypto-prices", "market-data", "financial-data", "ohlcv", "historical-data",
+    "technical-analysis", "price-prediction", "free-api", "coinlore", "altcoins",
+    "crypto-screener", "exchange", "trading",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.coinlore.com/cryptocurrency-data-api"
+Documentation = "https://github.com/coinlore/coinlore-crypto-api-python#readme"
+Source = "https://github.com/coinlore/coinlore-crypto-api-python"
+Issues = "https://github.com/coinlore/coinlore-crypto-api-python/issues"
+Changelog = "https://github.com/coinlore/coinlore-crypto-api-python/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "coinlore_crypto_api._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+coinlore_crypto_api = ["py.typed"]
