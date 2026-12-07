@@ -15,7 +15,7 @@ from typing import Any, Callable, Dict, Iterable, Iterator, Mapping, Optional, U
 from ._version import __version__
 from .errors import CoinloreConnectionError, CoinloreError, error_for_status
 
-DEFAULT_BASE_URL = "https://api.coinlore.com"
+DEFAULT_BASE_URL = "https://api.coinlore.net"
 
 Response = Dict[str, Any]
 CoinId = Union[int, str]

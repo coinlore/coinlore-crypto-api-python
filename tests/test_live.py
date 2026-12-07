@@ -12,7 +12,7 @@ LIVE = os.environ.get("COINLORE_LIVE") == "1"
 class LiveTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.client = Coinlore(base_url=os.environ.get("COINLORE_BASE_URL", "https://api.coinlore.com"))
+        cls.client = Coinlore(base_url=os.environ.get("COINLORE_BASE_URL", "https://api.coinlore.net"))
 
     def test_quotes(self):
         quote = self.client.ticker(90)["data"][0]

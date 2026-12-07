@@ -76,13 +76,13 @@ class RequestTests(unittest.TestCase):
         client, transport = client_with((200, body))
         self.assertEqual(client.ticker([90, 80], currencies=["EUR", "GBP"]), body)
         self.assertEqual(
-            transport.url(), "https://api.coinlore.com/api/v2/ticker/?id=90,80&currencies=EUR,GBP"
+            transport.url(), "https://api.coinlore.net/api/v2/ticker/?id=90,80&currencies=EUR,GBP"
         )
 
     def test_none_values_are_left_out(self):
         client, transport = client_with((200, {"data": []}))
         client.ohlcv(90)
-        self.assertEqual(transport.url(), "https://api.coinlore.com/api/v2/coin/ohlcv/?coin=90")
+        self.assertEqual(transport.url(), "https://api.coinlore.net/api/v2/coin/ohlcv/?coin=90")
 
     def test_route_paths_and_parameter_names(self):
         cases = [
@@ -105,7 +105,7 @@ class RequestTests(unittest.TestCase):
             with self.subTest(path=path):
                 client, transport = client_with((200, {"data": {}}))
                 call(client)
-                self.assertTrue(transport.url().startswith(f"https://api.coinlore.com/api/v2/{path}/"))
+                self.assertTrue(transport.url().startswith(f"https://api.coinlore.net/api/v2/{path}/"))
                 self.assertEqual(transport.query(), query)
 
     def test_unwrapped_routes_are_wrapped(self):
