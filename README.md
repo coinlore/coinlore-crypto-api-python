@@ -11,7 +11,7 @@
 
 The official Python SDK for the free [CoinLore Cryptocurrency API](https://www.coinlore.com/cryptocurrency-data-api) (v2). Access live cryptocurrency prices, historical market data, market capitalization, trading volume and advanced crypto analytics for 15,000+ cryptocurrencies.
 
-[API documentation](https://www.coinlore.com/cryptocurrency-data-api) · [CoinLore website](https://www.coinlore.com) · [Changelog](https://github.com/coinlore/coinlore-crypto-api-python/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/coinlore/coinlore-crypto-api-python/issues)
+[API documentation](https://www.coinlore.com/cryptocurrency-data-api) · [MCP server for AI assistants](https://www.coinlore.com/crypto-mcp-server) · [CoinLore website](https://www.coinlore.com) · [Changelog](https://github.com/coinlore/coinlore-crypto-api-python/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/coinlore/coinlore-crypto-api-python/issues)
 
 ## Features
 
@@ -48,6 +48,16 @@ The official Python SDK for the free [CoinLore Cryptocurrency API](https://www.c
 - Historical price analysis and strategy backtesting
 - Cryptocurrency screeners and market research tools
 - Crypto websites and financial applications
+
+## AI assistants (MCP)
+
+Working with an AI assistant or agent instead of code? The free [CoinLore MCP server](https://www.coinlore.com/crypto-mcp-server) connects Claude, Cursor, VS Code and other Model Context Protocol clients to the same market data, with 27 read-only tools and no API key. Add this server URL to your client:
+
+```
+https://mcp.coinlore.com/mcp
+```
+
+See the [MCP server documentation](https://www.coinlore.com/crypto-mcp-server) for setup in each client.
 
 ## Installation
 
