@@ -233,6 +233,7 @@ If requests fail with `CERTIFICATE_VERIFY_FAILED`, your Python has no trusted CA
 ## Development
 
 ```bash
+pip install -e .                                       # the package, editable
 python -m unittest discover -s tests                   # offline tests
 COINLORE_LIVE=1 python -m unittest tests.test_live     # calls the real API
 ```
