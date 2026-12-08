@@ -13,6 +13,47 @@ The official Python SDK for the free [CoinLore Cryptocurrency API](https://www.c
 
 [API documentation](https://www.coinlore.com/cryptocurrency-data-api) · [MCP server for AI assistants](https://www.coinlore.com/crypto-mcp-server) · [CoinLore website](https://www.coinlore.com) · [Changelog](https://github.com/coinlore/coinlore-crypto-api-python/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/coinlore/coinlore-crypto-api-python/issues)
 
+## Installation
+
+```bash
+pip install coinlore-crypto-api
+```
+
+Requires Python 3.10 or later. Tested on Python 3.10 to 3.14.
+
+## Quick start
+
+```python
+from coinlore_crypto_api import Coinlore
+
+client = Coinlore()
+
+# Get Bitcoin and Ethereum prices
+prices = client.price(["bitcoin", "ethereum"])
+print(prices["data"]["bitcoin"]["prices"]["USD"])   # '48277.551052632'
+
+# Get historical Bitcoin prices: the last 30 daily candles
+print(client.ohlcv(90, limit=30))
+
+# Get technical analysis
+print(client.technicals(90))
+```
+
+No API key or configuration required.
+
+Every method returns the API's JSON as a dict with `data` and, for most routes, `meta`, which holds sync times, pagination and sources. Coins can be named by slug or symbol in `price()`, `search()`, `compare()` and `convert()`. Other methods take CoinLore's numeric coin ID (Bitcoin is `90`, Ethereum `80`), which `price()` and `search()` return.
+
+Prices, market caps, volumes, supplies and percentage changes arrive as decimal strings, exactly as the API reports them. Counts, ranks, scores and analytics such as returns, volatility and indicator values are JSON numbers. Use `to_decimal()` to do arithmetic on the decimal strings:
+
+```python
+from coinlore_crypto_api import to_decimal
+
+btc = client.ticker(90)["data"][0]
+to_decimal(btc["price_usd"])   # Decimal('48277.551052632')
+```
+
+> This SDK supports CoinLore API v2. The existing [v1 SDK](https://github.com/coinlore/Python-Cryptocurrency-API-CoinLore) (`pip install coinlore`) remains available, and both packages can be installed side by side.
+
 ## Features
 
 - **Live cryptocurrency prices**: Bitcoin, Ethereum, Solana and thousands of altcoins, in USD, BTC and 10+ fiat currencies.
@@ -21,7 +62,7 @@ The official Python SDK for the free [CoinLore Cryptocurrency API](https://www.c
 - **Price predictions**: short-term and long-term model-based forecasts.
 - **Exchange data**: trading pairs, volumes, liquidity ratings and market information.
 - **Crypto market analytics**: market dominance, the Fear & Greed Index, sectors, performance comparisons and cryptocurrency screening.
-- **Zero required dependencies**: Python 3.10+ with the standard library.
+- **Zero runtime dependencies**: Python 3.10+ standard library only. If `certifi` is installed, the client uses its CA certificates.
 - **Decimal precision**: keep the exact values the API reports with Python's `Decimal`.
 - **Reliable requests**: automatic retries, structured exceptions and pagination iterators.
 
@@ -58,45 +99,6 @@ https://mcp.coinlore.com/mcp
 ```
 
 See the [MCP server documentation](https://www.coinlore.com/crypto-mcp-server) for setup in each client.
-
-## Installation
-
-```bash
-pip install coinlore-crypto-api
-```
-
-## Quick start
-
-```python
-from coinlore_crypto_api import Coinlore
-
-client = Coinlore()
-
-# Get Bitcoin and Ethereum prices
-prices = client.price(["bitcoin", "ethereum"])
-print(prices["data"]["bitcoin"]["prices"]["USD"])   # '48277.551052632'
-
-# Get historical Bitcoin prices: the last 30 daily candles
-print(client.ohlcv(90, limit=30))
-
-# Get technical analysis
-print(client.technicals(90))
-```
-
-No API key or configuration required.
-
-Every method returns the API's JSON as a dict with `data` and, for most routes, `meta`, which holds sync times, pagination and sources. Coins can be named by slug or symbol in `price()`, `search()`, `compare()` and `convert()`. Other methods take CoinLore's numeric coin ID (Bitcoin is `90`, Ethereum `80`), which `price()` and `search()` return.
-
-Prices, market caps, volumes, supplies and percentage changes arrive as decimal strings, exactly as the API reports them. Counts, ranks, scores and analytics such as returns, volatility and indicator values are JSON numbers. Use `to_decimal()` to do arithmetic on the decimal strings:
-
-```python
-from coinlore_crypto_api import to_decimal
-
-btc = client.ticker(90)["data"][0]
-to_decimal(btc["price_usd"])   # Decimal('48277.551052632')
-```
-
-> This SDK supports CoinLore API v2. The existing [v1 SDK](https://github.com/coinlore/Python-Cryptocurrency-API-CoinLore) (`pip install coinlore`) remains available, and both packages can be installed side by side.
 
 ## Examples
 
@@ -217,11 +219,14 @@ The public API has no monthly request quotas. Fair-use and rate limits may apply
 
 ```python
 client = Coinlore(
+    base_url="https://api.coinlore.net",  # the default
     timeout=10.0,          # seconds per request
     max_retries=2,         # 0 disables retries
     user_agent="my-app/1.0",
 )
 ```
+
+Requests go to the official API host, `https://api.coinlore.net`. Change `base_url` only to route requests through your own proxy or mirror.
 
 If requests fail with `CERTIFICATE_VERIFY_FAILED`, your Python has no trusted CA certificates. This is common with python.org builds on macOS. Run `pip install certifi`, which the client uses automatically when it is installed, or run the *Install Certificates* command that comes with your Python.
 
